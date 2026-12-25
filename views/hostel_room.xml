@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="hostel_room_view_form" model="ir.ui.view">
+        <field name="name">hostel.room.form</field>
+        <field name="model">hostel.room</field>
+        <field name="arch" type="xml">
+            <form string="Hostel Room">
+                <header>
+                    <button name="make_available"
+                        string="Make Available"
+                        type="object" 
+                        class="oe_highlight"/>
+
+                    <button name="make_closed"
+                        string="Make Closed"
+                        type="object" 
+                        class="oe_highlight"/>
+
+                    <button name="log_all_students"
+                        string="Log Students"
+                        type="object" 
+                        class="oe_highlight"/>
+
+                    <button name="update_room_no"
+                        string="update room no"
+                        type="object"
+                        class="oe_highlight"/>
+                    
+                    <button name="find_room"
+                        string="Find Room"
+                        type="object"
+                        class="oe_highlight"/>
+
+                    <field name="state" widget="statusbar" />
+                </header>
+
+
+                <sheet>
+                    <group>
+                        <field name="hostel_id" />
+                        <field name="room_no" />
+                        <field name="rent_amount" />
+                        <field name="currency_id" />
+                    </group>
+                    <notebook>
+                        <page string="Students">
+                            <field name="student_ids" />
+                        </page>
+                        <page string="Amenities">
+                            <field name="amenities_ids" />
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hostel_room_view_tree" model="ir.ui.view">
+        <field name="name">hostel.room.tree</field>
+        <field name="model">hostel.room</field>
+        <field name="arch" type="xml">
+            <tree string="Hostel Rooms">
+                <field name="hostel_id" />
+                <field name="room_no" />
+                <field name="rent_amount" />
+                <field name="currency_id" />
+            </tree>
+        </field>
+
+    </record>
+
+    <record id="hostel_room_action" model="ir.actions.act_window">
+        <field name="name">Hostel Rooms</field>
+        <field name="res_model">hostel.room</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem
+        id="hostel_room_menu"
+        name="Hostel Rooms"
+        action="hostel_room_action"
+        parent="hostel_main_menu"
+        sequence="20" />
+
+</odoo>

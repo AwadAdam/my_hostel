@@ -1,0 +1,9 @@
+{
+    "xml.symbols.enabled": false,
+    "python.languageServer": "None",
+    "python.defaultInterpreterPath": "/home/awad/venv-odoo-17.0/bin/python",
+    "python.analysis.extraPaths": [
+        "/home/awad/odoo_dev/odoo",
+        "/home/awad/odoo_dev/custom_addons"
+    ]
+}
